@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar — pre-token protocols ranked by implied launch value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><span></span></div>
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="tagline">Protocols that record no token yet, ranked by what their launch would be worth — and how to farm each one before it happens.</p>
+    </div>
+  </div>
+  <dl class="stats" id="stats"></dl>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-view="board" class="on">Radar board</button>
+  <button data-view="live">Live tokens, set aside</button>
+  <button data-view="model">How the value is derived</button>
+</nav>
+
+<main>
+  <section id="view-board">
+    <div class="controls" id="controls">
+      <label>Search <input id="q" type="search" placeholder="name or slug"></label>
+      <label>Category <select id="f-category"><option value="">All categories</option></select></label>
+      <label>Chain <select id="f-chain"><option value="">All chains</option></select></label>
+      <label>Min TVL <select id="f-tvl">
+        <option value="0">Any</option><option value="10000000">$10M</option>
+        <option value="50000000">$50M</option><option value="250000000">$250M</option>
+        <option value="1000000000">$1B</option></select></label>
+      <label class="check"><input id="f-watch" type="checkbox"> Watchlist only</label>
+      <span class="count" id="count"></span>
+    </div>
+
+    <div id="detail" class="detail" hidden></div>
+
+    <div class="tablewrap">
+      <table id="board">
+        <thead><tr>
+          <th data-k="rank" class="num">Rank</th>
+          <th data-k="name">Protocol</th>
+          <th data-k="category">Category</th>
+          <th>Chains</th>
+          <th data-k="tvl_usd" class="num">TVL</th>
+          <th data-k="change_7d" class="num">7d %</th>
+          <th data-k="age_days" class="num">Age</th>
+          <th data-k="implied_value_usd" class="num">Implied value</th>
+          <th data-k="multiple" class="num">Impl. / TVL</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+    <p class="hint">Click a row for the protocol's detail: the model's working, and its farm plan. Click a column
+    heading to sort. “W” marks a protocol on the snapshot's own watchlist; every other row is one the radar
+    found below the watchlist floor.</p>
+  </section>
+
+  <section id="view-live" hidden>
+    <p class="lede">These protocols already have a token that trades, so the radar does not rank them: it shows
+    the market's own value for them. They are the peers the model calibrates from — the multiples on the model
+    tab are the medians of this set's market-cap-to-TVL ratios, category by category.</p>
+    <div class="tablewrap">
+      <table id="livetab">
+        <thead><tr><th>Protocol</th><th>Category</th><th class="num">TVL</th>
+        <th class="num">Market cap</th><th class="num">Mcap / TVL</th><th class="num">7d %</th></tr></thead>
+        <tbody id="liverows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="view-model" hidden>
+    <div id="modelbody"></div>
+  </section>
+</main>
+
+<footer>
+  <p id="foot"></p>
+</footer>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
